@@ -22,7 +22,10 @@ jobs:
           chmod +x scripts/build_ios_deps.sh
           ./scripts/build_ios_deps.sh > /dev/null 2>&1
 
-      - name: Patch HingeSensor for iPhone 17 and Build
+      - name: Build Core Engine (libwinvm.a)
+        run: make ios-lib -j$(sysctl -n hw.ncpu)
+
+      - name: Patch HingeSensor for iPhone 17 and Build App
         run: |
           cat << 'EOF' >> ios/Sources/HingeSensorView.swift
           #if !canImport(UIHingeInteraction)
@@ -49,7 +52,7 @@ jobs:
             -scheme "$SCHEME" \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath ../build \
+            -derivedDataPath ../xcode_build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" > build.log 2>&1 || {
@@ -61,7 +64,7 @@ jobs:
       - name: Package IPA
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          cp -r xcode_build/Build/Products/Release-iphoneos/*.app Payload/
           zip -r WindowsiOS.ipa Payload
 
       - name: Upload IPA
