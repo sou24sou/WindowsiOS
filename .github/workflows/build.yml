@@ -23,9 +23,13 @@ jobs:
 
       - name: Install XcodeGen and Build Deps
         run: |
-          brew install xcodegen meson ninja pkg-config
+          brew install xcodegen meson ninja pkg-config gettext
           chmod +x scripts/build_ios_deps.sh
-          ./scripts/build_ios_deps.sh
+          ./scripts/build_ios_deps.sh || {
+            echo "=== BUILD FAILED. DUMPING LOGS ==="
+            find . -name "*.log" -exec head -n 100 {} +
+            exit 1
+          }
 
 
       - name: Generate Xcode Project and Build
