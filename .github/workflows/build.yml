@@ -20,7 +20,7 @@ jobs:
           brew install xcodegen ninja pkg-config gettext meson > /dev/null 2>&1
           sed -i '' 's|/opt/homebrew/bin/python3|/usr/local/bin/python3|g' scripts/build_ios_deps.sh
           chmod +x scripts/build_ios_deps.sh
-          ./scripts/build_ios_deps.sh
+          ./scripts/build_ios_deps.sh > /dev/null 2>&1
 
       - name: Generate Xcode Project and Build
         run: |
@@ -35,7 +35,11 @@ jobs:
             -derivedDataPath ../build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY=""
+            CODE_SIGN_IDENTITY="" > build.log 2>&1 || {
+            echo "================ XCODE ERROR ================"
+            grep -C 3 "error:" build.log | tail -n 30
+            exit 1
+          }
 
       - name: Package IPA
         run: |
@@ -48,4 +52,3 @@ jobs:
         with:
           name: WindowsiOS-IPA
           path: WindowsiOS.ipa
-
