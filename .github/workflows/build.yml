@@ -17,10 +17,16 @@ jobs:
 
       - name: Install XcodeGen and Build Deps
         run: |
+          brew uninstall --ignore-dependencies meson || true
           brew install xcodegen ninja pkg-config gettext
           pip3 install --break-system-packages meson==1.6.1 packaging
+          export PATH="$HOME/Library/Python/3.12/bin:$HOME/Library/Python/3.11/bin:$HOME/Library/Python/3.13/bin:/usr/local/bin:$PATH"
+          meson --version
           chmod +x scripts/build_ios_deps.sh
-          ./scripts/build_ios_deps.sh
+          ./scripts/build_ios_deps.sh || {
+            tail -n 30 ./work/ios_deps_build/glib.log
+            exit 1
+          }
 
       - name: Generate Xcode Project and Build
         run: |
