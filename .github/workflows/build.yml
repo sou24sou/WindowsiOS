@@ -28,7 +28,8 @@ jobs:
           #if !canImport(UIHingeInteraction)
           class UIHingeInteraction: NSObject, UIInteraction {
               var view: UIView?
-              struct Update { var angle: Double = 180.0 }
+              struct Hinge { var angle: Double = 180.0 }
+              struct Update { var hinge: Hinge? = nil }
               init(handler: @escaping (UIHingeInteraction, Update) -> Void) {}
               func willMove(to view: UIView?) {}
               func didMove(to view: UIView?) {}
