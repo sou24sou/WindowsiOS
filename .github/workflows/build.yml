@@ -6,14 +6,46 @@ on:
 jobs:
   build:
     runs-on: macos-15-intel
-    timeout-minutes: 10
+    timeout-minutes: 45
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
+          submodules: recursive
           fetch-depth: 1
 
-      - name: Print build_ios_deps.sh
-        run: cat scripts/build_ios_deps.sh
+      - name: Install XcodeGen and Build Deps
+        run: |
+          brew install xcodegen ninja pkg-config gettext meson > /dev/null 2>&1
+          sed -i '' 's|/opt/homebrew/bin/python3|/usr/local/bin/python3|g' scripts/build_ios_deps.sh
+          chmod +x scripts/build_ios_deps.sh
+          ./scripts/build_ios_deps.sh
+
+      - name: Generate Xcode Project and Build
+        run: |
+          cd ios
+          xcodegen generate
+          PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+          SCHEME=$(xcodebuild -project "$PROJ" -list | awk '/Schemes:/{getline; print $1}')
+          xcodebuild -project "$PROJ" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ../build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r WindowsiOS.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindowsiOS-IPA
+          path: WindowsiOS.ipa
 
