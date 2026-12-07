@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-26
     timeout-minutes: 45
 
     steps:
@@ -18,7 +18,6 @@ jobs:
       - name: Install XcodeGen and Build Deps
         run: |
           brew install xcodegen ninja pkg-config gettext meson > /dev/null 2>&1
-          sed -i '' 's|/opt/homebrew/bin/python3|/usr/local/bin/python3|g' scripts/build_ios_deps.sh
           chmod +x scripts/build_ios_deps.sh
           ./scripts/build_ios_deps.sh > /dev/null 2>&1
 
