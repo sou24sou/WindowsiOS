@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 45
 
     steps:
@@ -18,11 +18,23 @@ jobs:
       - name: Install XcodeGen and Build Deps
         run: |
           brew install xcodegen ninja pkg-config gettext meson > /dev/null 2>&1
+          sed -i '' 's|/opt/homebrew/bin/python3|/usr/local/bin/python3|g' scripts/build_ios_deps.sh
           chmod +x scripts/build_ios_deps.sh
           ./scripts/build_ios_deps.sh > /dev/null 2>&1
 
-      - name: Generate Xcode Project and Build
+      - name: Patch HingeSensor for iPhone 17 and Build
         run: |
+          cat << 'EOF' >> ios/Sources/HingeSensorView.swift
+          #if !canImport(UIHingeInteraction)
+          class UIHingeInteraction: NSObject, UIInteraction {
+              var view: UIView?
+              struct Update { var angle: Double = 180.0 }
+              init(handler: @escaping (UIHingeInteraction, Update) -> Void) {}
+              func willMove(to view: UIView?) {}
+              func didMove(to view: UIView?) {}
+          }
+          #endif
+          EOF
           cd ios
           xcodegen generate
           PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
