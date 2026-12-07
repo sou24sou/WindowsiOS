@@ -23,9 +23,10 @@ jobs:
 
       - name: Install XcodeGen and Build Deps
         run: |
-          brew install xcodegen
+          brew install xcodegen meson ninja pkg-config
           chmod +x scripts/build_ios_deps.sh
           ./scripts/build_ios_deps.sh
+
 
       - name: Generate Xcode Project and Build
         run: |
