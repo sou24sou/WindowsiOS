@@ -15,22 +15,15 @@ jobs:
           submodules: recursive
           fetch-depth: 1
 
-      - name: Check README and scripts
-        run: |
-          cat README.md
-          cat ios/project.yml
-          cat scripts/build_ios_deps.sh
-
       - name: Install XcodeGen and Build Deps
         run: |
           brew install xcodegen meson ninja pkg-config gettext
           chmod +x scripts/build_ios_deps.sh
-          ./scripts/build_ios_deps.sh || {
-            echo "=== BUILD FAILED. DUMPING LOGS ==="
-            find . -name "*.log" -exec head -n 100 {} +
+          ./scripts/build_ios_deps.sh > /dev/null 2>&1 || {
+            echo "=== GLIB ERROR ==="
+            tail -n 25 ./work/ios_deps_build/glib.log
             exit 1
           }
-
 
       - name: Generate Xcode Project and Build
         run: |
