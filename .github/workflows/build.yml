@@ -17,13 +17,10 @@ jobs:
 
       - name: Install XcodeGen and Build Deps
         run: |
-          brew install xcodegen > /dev/null 2>&1
+          brew install xcodegen ninja pkg-config gettext meson > /dev/null 2>&1
+          sed -i '' 's/\[binaries\]/[properties]\nneeds_exe_wrapper = true\n\n[binaries]/g' scripts/build_ios_deps.sh
           chmod +x scripts/build_ios_deps.sh
-          ./scripts/build_ios_deps.sh > /dev/null 2>&1 || {
-            echo "=== GLIB TAIL ==="
-            tail -n 15 ./work/ios_deps_build/glib.log
-            exit 1
-          }
+          ./scripts/build_ios_deps.sh
 
       - name: Generate Xcode Project and Build
         run: |
