@@ -1,192 +1,55 @@
-Run find . -maxdepth 3
-.
-./tools
-./tools/hvsparse_main.c
-./tools/winios_browser_arm64.c
-./tools/opt_hive_arm64.c
-./core
-./core/operands.h
-./core/dispatch.c
-./core/machine.h
-./core/memop.h
-./core/exception.c
-./core/translate.h
-./core/classify.c
-./core/mmu.h
-./core/sysreg.c
-./core/operands.c
-./core/machine.c
-./core/cpu.h
-./core/dispatch.h
-./core/classify.h
-./core/translate.c
-./core/memop.c
-./core/exception.h
-./core/sysreg.h
-./core/mmu.c
-./host
-./host/audio_mac.h
-./host/net_slirp.c
-./host/jit_region.c
-./host/share.c
-./host/winvm.c
-./host/hvsparse.h
-./host/disk.h
-./host/main_mac.m
-./host/audio_mac.c
-./host/share.h
-./host/jit_region.h
-./host/net_slirp.h
-./host/enter.S
-./host/winvm.h
-./host/prof_ios.c
-./host/disk.c
-./host/hvsparse.c
-./LICENSE
-./Makefile
-./tests
-./tests/jit_programs.S
-./tests/classify_cases.s
-./tests/test_devices.c
-./tests/display_engine_stub.h
-./tests/test_jit.c
-./tests/operand_cases.s
-./tests/mem_programs.S
-./tests/test_mem.c
-./tests/test_classify.c
-./tests/test_jit_region.c
-./tests/test_exc.c
-./tests/bench_programs.S
-./tests/harness.h
-./tests/harness.S
-./tests/test_operands.c
-./tests/devices_programs.S
-./tests/test_mmu.c
-./tests/test_bench.c
-./tests/exc_programs.S
-./THIRD_PARTY_NOTICES.md
-./docs
-./docs/images
-./docs/images/duo_win11_surface_net.png
-./docs/images/mac_winios_default_browser.png
-./docs/images/duo_antigravity_desktop.png
-./docs/images/mac_antigravity_welcome.png
-./docs/images/mac_mspaint_live.png
-./docs/images/mac_edge_wikipedia.png
-./ios
-./ios/project.yml
-./ios/Sources
-./ios/Sources/LaptopDeckView.swift
-./ios/Sources/Native
-./ios/Sources/Resources
-./ios/Sources/HingeSensorView.swift
-./ios/Sources/MetalDisplayView.swift
-./ios/Sources/VMViewModel.swift
-./ios/Sources/WindowsiOSApp.swift
-./ios/Sources/SessionView.swift
-./ios/Sources/Info.plist
-./ios/WindowsiOS.entitlements
-./README.md
-./.gitignore
-./scripts
-./scripts/provision_windows_arm64.py
-./scripts/build_ios_deps.sh
-./scripts/_lldb_txm_jit.py
-./scripts/deploy_and_verify_duo.py
-./scripts/optimize_windows_lite.py
-./scripts/launch_on_duo.sh
-./scripts/_launch_on_duo_lldb.py
-./.github
-./.github/workflows
-./.github/workflows/build.yml
-./.git
-./.git/config
-./.git/shallow
-./.git/objects
-./.git/objects/pack
-./.git/objects/info
-./.git/HEAD
-./.git/info
-./.git/info/exclude
-./.git/logs
-./.git/logs/HEAD
-./.git/logs/refs
-./.git/description
-./.git/hooks
-./.git/hooks/commit-msg.sample
-./.git/hooks/pre-rebase.sample
-./.git/hooks/sendemail-validate.sample
-./.git/hooks/pre-commit.sample
-./.git/hooks/applypatch-msg.sample
-./.git/hooks/fsmonitor-watchman.sample
-./.git/hooks/pre-receive.sample
-./.git/hooks/prepare-commit-msg.sample
-./.git/hooks/post-update.sample
-./.git/hooks/pre-merge-commit.sample
-./.git/hooks/pre-applypatch.sample
-./.git/hooks/pre-push.sample
-./.git/hooks/update.sample
-./.git/hooks/push-to-checkout.sample
-./.git/refs
-./.git/refs/heads
-./.git/refs/tags
-./.git/refs/remotes
-./.git/index
-./.git/FETCH_HEAD
-./.git/config.worktree
-./devices
-./devices/pl061.h
-./devices/gicv3.c
-./devices/pflash.c
-./devices/timer.c
-./devices/virtio.c
-./devices/nvme.h
-./devices/pl031.h
-./devices/virtio_input.c
-./devices/fw_cfg.c
-./devices/hda.h
-./devices/xhci.c
-./devices/winvirt.h
-./devices/fdt.c
-./devices/fb_display.h
-./devices/virtio_blk.h
-./devices/pcie.h
-./devices/acpi.h
-./devices/pl011.c
-./devices/virtio_snd.h
-./devices/virtio_net.h
-./devices/timer.h
-./devices/virtio.h
-./devices/pflash.h
-./devices/gicv3.h
-./devices/pl061.c
-./devices/fw_cfg.h
-./devices/virtio_input.h
-./devices/pl031.c
-./devices/nvme.c
-./devices/pcie.c
-./devices/fb_display.c
-./devices/virtio_blk.c
-./devices/winvirt.c
-./devices/fdt.h
-./devices/xhci.h
-./devices/hda.c
-./devices/virtio_net.c
-./devices/virtio_snd.c
-./devices/fb_metal.m
-./devices/pl011.h
-./devices/acpi.c
-Found project: 
-2026-12-07 14:28:32.751 xcodebuild[3598:13778] Writing error result bundle to /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/ResultBundle_2026-07-12_14-28-0032.xcresult
-xcodebuild: error: '' is not a project file.
-Found scheme: 
-Command line invocation:
-    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project  -scheme  -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
-2026-12-07 14:28:36.887 xcodebuild[3667:14243] Writing error result bundle to /var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/ResultBundle_2026-07-12_14-28-0036.xcresult
-Build settings from command line:
-    CODE_SIGN_IDENTITY = 
-    CODE_SIGNING_ALLOWED = NO
-    CODE_SIGNING_REQUIRED = NO
-    SDKROOT = iphoneos18.5
-xcodebuild: error: '' is not a project file.
-Error: Process completed with exit code 66.
+name: Build WindowsiOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Check README and scripts
+        run: |
+          cat README.md
+          cat ios/project.yml
+          cat scripts/build_ios_deps.sh
+
+      - name: Install XcodeGen and Build Deps
+        run: |
+          brew install xcodegen
+          chmod +x scripts/build_ios_deps.sh
+          ./scripts/build_ios_deps.sh
+
+      - name: Generate Xcode Project and Build
+        run: |
+          cd ios
+          xcodegen generate
+          PROJ=$(find . -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+          SCHEME=$(xcodebuild -project "$PROJ" -list | awk '/Schemes:/{getline; print $1}')
+          xcodebuild -project "$PROJ" \
+            -scheme "$SCHEME" \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ../build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -r WindowsiOS.ipa Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WindowsiOS-IPA
+          path: WindowsiOS.ipa
